@@ -10,6 +10,8 @@ WORKDIR /app
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 COPY --from=build --chown=appuser:appgroup /app/build/libs/shoplite.jar /app/shoplite.jar
 USER appuser
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=3s --start-period=20s --retries=3 \
   CMD wget -qO- "http://localhost:${SERVER_PORT:-8080}/actuator/health" | grep -q '"UP"' || exit 1
